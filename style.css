@@ -15,7 +15,18 @@ h1 {
 
 p {
     color: #8b949e;
+    line-height: 1.6;
 }
+
+a {
+    color: #58a6ff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
 
 /* Main interface layout */
 
@@ -28,6 +39,7 @@ p {
     margin: 40px auto;
 }
 
+
 /* Interface panels */
 
 .drawing-section,
@@ -36,10 +48,11 @@ p {
     border: 1px solid #30363d;
     border-radius: 12px;
     padding: 25px;
-    width: 320px;
+    width: 340px;
     max-width: 100%;
     box-sizing: border-box;
 }
+
 
 /* Drawing canvas */
 
@@ -52,6 +65,7 @@ p {
     cursor: crosshair;
     touch-action: none;
 }
+
 
 /* Predict and clear buttons */
 
@@ -88,6 +102,7 @@ button:disabled {
     cursor: not-allowed;
 }
 
+
 /* Prediction display */
 
 #prediction {
@@ -99,6 +114,7 @@ button:disabled {
 #confidence {
     font-size: 18px;
 }
+
 
 /* Output probability bars */
 
@@ -129,6 +145,7 @@ button:disabled {
     text-align: right;
 }
 
+
 /* Processed 28x28 image */
 
 #processed {
@@ -139,9 +156,68 @@ button:disabled {
     border: 1px solid #484f58;
 }
 
+
+/* Neural network visualization */
+
+.neuron-section {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 25px;
+    max-width: 1000px;
+    margin: 40px auto;
+    box-sizing: border-box;
+}
+
+#neuronMap {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    background-color: #0d1117;
+    border-radius: 8px;
+}
+
+
+/* Neural network visualization legend */
+
+.legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px auto;
+    font-size: 14px;
+}
+
+.positive {
+    color: #58a6ff;
+}
+
+.negative {
+    color: #f85149;
+}
+
+.selected {
+    color: #f0e68c;
+}
+
+.predicted {
+    color: #3fb950;
+}
+
+
+/* Architecture section */
+
+.architecture-section {
+    margin: 40px auto;
+    padding-bottom: 30px;
+}
+
+
 /* Mobile compatibility */
 
 @media (max-width: 600px) {
+
     body {
         padding: 15px;
     }
@@ -154,4 +230,14 @@ button:disabled {
         flex-direction: column;
         align-items: center;
     }
+
+    .neuron-section {
+        padding: 10px;
+    }
+
+    .legend {
+        font-size: 11px;
+        gap: 10px;
+    }
+
 }
