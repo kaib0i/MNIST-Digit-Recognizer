@@ -1,5 +1,6 @@
 # MNIST-Digit-Recognizer
 ## Code generated with assistance of ChatGPT. Framework/idea/general knowledge from 3Brown1Blue on Youtube.
+## Website drawing interface and visualization made by Chatgpt
 
 This is a digit recognition neural net built using numpy. It was trained on the MNIST handwritten digit database using 60K images for training and 10k for testing. 
 
