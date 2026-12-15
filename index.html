@@ -53,13 +53,76 @@
 
     </div>
 
-    <h2>Network Architecture</h2>
 
-    <p>784 Input Neurons → 64 Hidden Neurons → 10 Output Neurons</p>
+    <!-- Neural network visualization -->
 
-    <p>Sigmoid | Softmax | Cross-Entropy Loss</p>
+    <section class="neuron-section">
+
+        <h2>Live Neural Network Visualization</h2>
+
+        <p>Draw a digit and select Predict to visualize network activity.</p>
+
+        <canvas id="neuronMap" width="900" height="340"></canvas>
+
+        <div class="legend">
+
+            <span class="positive">
+                &#9679; Positive contribution
+            </span>
+
+            <span class="negative">
+                &#9679; Negative contribution
+            </span>
+
+            <span class="selected">
+                &#9679; Selected hidden neuron
+            </span>
+
+            <span class="predicted">
+                &#9679; Predicted digit
+            </span>
+
+        </div>
+
+        <p>
+            Brighter hidden neurons indicate higher sigmoid activations.
+            Connection thickness represents the magnitude of the
+            weighted contribution to the receiving neuron.
+        </p>
+
+        <p>
+            Only selected strongest connections are displayed
+            for visual clarity.
+        </p>
+
+    </section>
+
+
+    <section class="architecture-section">
+
+        <h2>Network Architecture</h2>
+
+        <p>784 Input Neurons → 64 Hidden Neurons → 10 Output Neurons</p>
+
+        <p>50,890 Trainable Parameters</p>
+
+        <p>Sigmoid | Softmax | Cross-Entropy Loss</p>
+
+        <a href="https://github.com/kaib0i/MNIST-Digit-Recognizer"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            View Source Code on GitHub
+
+        </a>
+
+    </section>
+
+
+    <!-- Script order is important -->
 
     <script src="network.js"></script>
+    <script src="neuron-map.js"></script>
     <script src="app.js"></script>
 
 </body>
