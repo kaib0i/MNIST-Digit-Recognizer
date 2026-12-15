@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MNIST Digit Recognizer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Handwritten Digit Recognizer</h1>
+
+    <p>Neural network built from scratch using NumPy</p>
+
+    <p>MNIST Test Accuracy: 97.5%</p>
+
+    <div class="container">
+
+        <div class="drawing-section">
+
+            <h2>Draw a Digit</h2>
+
+            <canvas id="canvas" width="280" height="280"></canvas>
+
+            <div class="buttons">
+                <button id="predict">Predict</button>
+                <button id="clear">Clear</button>
+            </div>
+
+        </div>
+
+        <div class="results-section">
+
+            <h2>Prediction</h2>
+
+            <div id="prediction">--</div>
+
+            <p id="confidence">Confidence: --</p>
+
+            <h3>Output Probabilities</h3>
+
+            <div id="probabilities"></div>
+
+            <h3>Processed Network Input</h3>
+
+            <canvas id="processed" width="28" height="28"></canvas>
+
+        </div>
+
+    </div>
+
+    <h2>Network Architecture</h2>
+
+    <p>784 Input Neurons → 64 Hidden Neurons → 10 Output Neurons</p>
+
+    <p>Sigmoid | Softmax | Cross-Entropy Loss</p>
+
+    <script src="network.js"></script>
+    <script src="app.js"></script>
+
+</body>
+
+</html>
