@@ -42,6 +42,7 @@ function getPosition(event) {
 canvas.addEventListener("pointerdown", event => {
 
     drawing = true;
+
     canvas.setPointerCapture(event.pointerId);
 
     const { x, y } = getPosition(event);
@@ -74,6 +75,7 @@ canvas.addEventListener("pointermove", event => {
 // Stop drawing
 
 function stopDrawing() {
+
     drawing = false;
     ctx.beginPath();
 }
@@ -100,7 +102,7 @@ function preprocess() {
     let maxY = -1;
 
 
-    // Identify boundaries of handwritten digit
+    // Identify handwritten digit boundaries
 
     for (let y = 0; y < height; y++) {
 
@@ -124,13 +126,13 @@ function preprocess() {
     if (maxX === -1) return null;
 
 
-    // Calculate bounding box dimensions
+    // Calculate digit dimensions
 
     const digitWidth = maxX - minX + 1;
     const digitHeight = maxY - minY + 1;
 
 
-    // Resize digit to fit inside 20x20 pixels
+    // Resize to fit within 20 x 20 pixels
 
     const scale = Math.min(
         20 / digitWidth,
@@ -146,7 +148,7 @@ function preprocess() {
     );
 
 
-    // Create black 28x28 image
+    // Create black 28 x 28 image
 
     processedCtx.fillStyle = "black";
     processedCtx.fillRect(0, 0, 28, 28);
@@ -228,11 +230,18 @@ predictButton.addEventListener("click", () => {
     const input = preprocess();
 
     if (input === null) {
+
         alert("Draw a digit first.");
         return;
     }
 
+
+    // Run neural network forward propagation
+
     const result = classify(input);
+
+
+    // Display predicted digit
 
     document.getElementById("prediction").textContent =
         result.digit;
@@ -240,7 +249,19 @@ predictButton.addEventListener("click", () => {
     document.getElementById("confidence").textContent =
         `Confidence: ${(result.confidence * 100).toFixed(2)}%`;
 
+
+    // Display output probabilities
+
     displayProbabilities(result.probabilities);
+
+
+    // Update neural network visualization
+
+    updateNeuronMap(
+        input,
+        result.hiddenActivations,
+        result.probabilities
+    );
 });
 
 
@@ -259,6 +280,11 @@ clearButton.addEventListener("click", () => {
         "Confidence: --";
 
     document.getElementById("probabilities").innerHTML = "";
+
+
+    // Reset neural network visualization
+
+    updateNeuronMap();
 });
 
 
@@ -268,10 +294,13 @@ predictButton.disabled = true;
 
 loadModel()
     .then(() => {
+
         predictButton.disabled = false;
+
         console.log("Ready to predict");
     })
     .catch(error => {
+
         console.error(error);
 
         document.getElementById("confidence").textContent =
