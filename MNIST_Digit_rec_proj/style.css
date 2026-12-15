@@ -1,0 +1,157 @@
+/* General website appearance */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0d1117;
+    color: #e6edf3;
+    text-align: center;
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    font-size: 36px;
+}
+
+p {
+    color: #8b949e;
+}
+
+/* Main interface layout */
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 40px auto;
+}
+
+/* Interface panels */
+
+.drawing-section,
+.results-section {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 25px;
+    width: 320px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Drawing canvas */
+
+#canvas {
+    background-color: black;
+    border: 2px solid #484f58;
+    border-radius: 8px;
+    max-width: 100%;
+    height: auto;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+/* Predict and clear buttons */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    color: white;
+    cursor: pointer;
+}
+
+#predict {
+    background-color: #238636;
+}
+
+#clear {
+    background-color: #30363d;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Prediction display */
+
+#prediction {
+    font-size: 72px;
+    font-weight: bold;
+    color: #58a6ff;
+}
+
+#confidence {
+    font-size: 18px;
+}
+
+/* Output probability bars */
+
+.probability-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+}
+
+.probability-track {
+    flex: 1;
+    height: 10px;
+    background-color: #30363d;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.probability-bar {
+    height: 100%;
+    background-color: #58a6ff;
+    border-radius: 5px;
+    transition: width 0.2s;
+}
+
+.probability-value {
+    width: 65px;
+    text-align: right;
+}
+
+/* Processed 28x28 image */
+
+#processed {
+    width: 112px;
+    height: 112px;
+    background-color: black;
+    image-rendering: pixelated;
+    border: 1px solid #484f58;
+}
+
+/* Mobile compatibility */
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
