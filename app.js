@@ -85,7 +85,9 @@ canvas.addEventListener("pointercancel", stopDrawing);
 canvas.addEventListener("lostpointercapture", stopDrawing);
 
 
-// Image preprocessing
+// ======================================
+// IMAGE PREPROCESSING
+// ======================================
 
 function preprocess() {
 
@@ -133,6 +135,7 @@ function preprocess() {
 
 
     // Resize to fit within 20 x 20 pixels
+    // while preserving aspect ratio
 
     const scale = Math.min(
         20 / digitWidth,
@@ -157,7 +160,7 @@ function preprocess() {
     processedCtx.imageSmoothingQuality = "high";
 
 
-    // Center resized digit
+    // Initially center resized digit by bounding box
 
     processedCtx.drawImage(
         canvas,
@@ -182,11 +185,154 @@ function preprocess() {
         input.push(data[i] / 255.0);
     }
 
-    return input;
+
+    // ======================================
+    // CENTER-OF-MASS ALIGNMENT
+    // ======================================
+
+    let mass = 0;
+    let sumX = 0;
+    let sumY = 0;
+
+    let left = 28;
+    let right = -1;
+    let top = 28;
+    let bottom = -1;
+
+
+    // Calculate intensity-weighted center of mass
+
+    for (let y = 0; y < 28; y++) {
+
+        for (let x = 0; x < 28; x++) {
+
+            const intensity = input[y * 28 + x];
+
+            mass += intensity;
+
+            sumX += x * intensity;
+            sumY += y * intensity;
+
+
+            // Locate nonzero pixels to prevent clipping
+
+            if (intensity > 0) {
+
+                left = Math.min(left, x);
+                right = Math.max(right, x);
+                top = Math.min(top, y);
+                bottom = Math.max(bottom, y);
+            }
+        }
+    }
+
+
+    // Prevent division by zero
+
+    if (mass === 0) return null;
+
+
+    // Calculate current center of mass
+
+    const centerX = sumX / mass;
+    const centerY = sumY / mass;
+
+
+    // Calculate displacement required to center digit
+
+    let dx = Math.round(13.5 - centerX);
+    let dy = Math.round(13.5 - centerY);
+
+
+    // Limit displacement to prevent clipping
+
+    dx = Math.max(
+        -left,
+        Math.min(27 - right, dx)
+    );
+
+    dy = Math.max(
+        -top,
+        Math.min(27 - bottom, dy)
+    );
+
+
+    // Create empty array for shifted image
+
+    const shifted = Array(784).fill(0);
+
+
+    // Translate image horizontally and vertically
+
+    for (let y = 0; y < 28; y++) {
+
+        for (let x = 0; x < 28; x++) {
+
+            const newX = x + dx;
+            const newY = y + dy;
+
+            if (
+                newX >= 0 && newX < 28 &&
+                newY >= 0 && newY < 28
+            ) {
+
+                shifted[newY * 28 + newX] =
+                    input[y * 28 + x];
+            }
+        }
+    }
+
+
+    // Update processed image displayed on website
+
+    const finalImage = processedCtx.createImageData(
+        28, 28
+    );
+
+    for (let i = 0; i < 784; i++) {
+
+        const brightness = Math.round(
+            shifted[i] * 255
+        );
+
+        finalImage.data[i * 4] = brightness;
+        finalImage.data[i * 4 + 1] = brightness;
+        finalImage.data[i * 4 + 2] = brightness;
+        finalImage.data[i * 4 + 3] = 255;
+    }
+
+    processedCtx.putImageData(finalImage, 0, 0);
+
+
+    // Print preprocessing information for debugging
+
+    console.log(
+        "Original center of mass:",
+        centerX.toFixed(2),
+        centerY.toFixed(2)
+    );
+
+    console.log(
+        "Applied displacement:",
+        dx, dy
+    );
+
+    console.log(
+        "Final center of mass:",
+        (centerX + dx).toFixed(2),
+        (centerY + dy).toFixed(2)
+    );
+
+
+    // Return centered, normalized 784-element input
+
+    return shifted;
 }
 
 
-// Display prediction probabilities
+// ======================================
+// DISPLAY OUTPUT PROBABILITIES
+// ======================================
 
 function displayProbabilities(probabilities) {
 
@@ -223,7 +369,9 @@ function displayProbabilities(probabilities) {
 }
 
 
-// Predict handwritten digit
+// ======================================
+// PREDICT HANDWRITTEN DIGIT
+// ======================================
 
 predictButton.addEventListener("click", () => {
 
@@ -265,21 +413,30 @@ predictButton.addEventListener("click", () => {
 });
 
 
-// Clear canvas and previous results
+// ======================================
+// CLEAR DRAWING AND RESULTS
+// ======================================
 
 clearButton.addEventListener("click", () => {
 
     stopDrawing();
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    processedCtx.clearRect(0, 0, 28, 28);
+    ctx.clearRect(
+        0, 0, canvas.width, canvas.height
+    );
 
-    document.getElementById("prediction").textContent = "--";
+    processedCtx.clearRect(
+        0, 0, 28, 28
+    );
+
+    document.getElementById("prediction").textContent =
+        "--";
 
     document.getElementById("confidence").textContent =
         "Confidence: --";
 
-    document.getElementById("probabilities").innerHTML = "";
+    document.getElementById("probabilities").innerHTML =
+        "";
 
 
     // Reset neural network visualization
@@ -288,7 +445,9 @@ clearButton.addEventListener("click", () => {
 });
 
 
-// Initialize pretrained neural network
+// ======================================
+// INITIALIZE TRAINED NEURAL NETWORK
+// ======================================
 
 predictButton.disabled = true;
 
