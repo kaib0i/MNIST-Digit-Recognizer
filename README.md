@@ -26,3 +26,4 @@ Final model's main purpose was to optimize how many updates occured opposed to i
 
 ## Current issues
 Model struggles to identify the number '7' despite high accuracy in testing. Most likely an issue with how the image is processed between drawing app and network input. 
+UPDATE: Fixed! Network is EXTREMLEY sensitive to vertical centering. Previous method recentered drawing using outer boundaries of pixels which gave the network abnormal inputs from the 7's it was trained on. Switched to a center of mass calculation to determine center for resizing. 
