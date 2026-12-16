@@ -18,7 +18,6 @@ Final model's main purpose was to optimize how many updates occured opposed to i
 - Loss model: Cross entropy
 
 ## Repository contents
-- Recognizer.ipynb: interactive graphical interface to try it out!
 - Digit-rec.ipynd: Development notebook with annotations at each step
 - mnist_model_vectorized.npz: final model weights/biases
 - mnist_model.npz: pre-vectorization/batch method weights/biases
